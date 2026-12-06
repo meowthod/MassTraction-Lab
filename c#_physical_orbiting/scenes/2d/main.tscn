@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://d20d33gq6hngc"]
+
+[ext_resource type="Script" uid="uid://w8f6fy3axldv" path="res://scripts/2d/UI.cs" id="1_es0ei"]
+[ext_resource type="Script" uid="uid://cm6qafnhrwqo" path="res://scripts/2d/save_manager.cs" id="2_0nn07"]
+[ext_resource type="Script" uid="uid://bl8xf36i76gh3" path="res://scripts/2d/planet_manager.cs" id="2_8s8vx"]
+[ext_resource type="Texture2D" uid="uid://bmaairrq6jn0u" path="res://resourses/textures/backfround.png" id="2_ybjwe"]
+[ext_resource type="PackedScene" uid="uid://dq53taoknrgvd" path="res://scenes/2d/planet.tscn" id="3_yocd6"]
+[ext_resource type="Script" uid="uid://bmstoxhqbwb86" path="res://scripts/2d/camera.cs" id="4_m7hom"]
+[ext_resource type="Texture2D" uid="uid://b75bha2e5f4fv" path="res://resourses/textures/sun.png" id="7_ybjwe"]
+[ext_resource type="Texture2D" uid="uid://0jghaxy1clqu" path="res://resourses/textures/stone.png" id="8_ybjwe"]
+
+[node name="main" type="Node2D" unique_id=369968022]
+script = ExtResource("2_8s8vx")
+
+[node name="timer" type="Timer" parent="." unique_id=817593810]
+wait_time = 0.00999999999999999
+autostart = true
+
+[node name="save_manager" type="Timer" parent="." unique_id=2120736349]
+autostart = true
+script = ExtResource("2_0nn07")
+
+[node name="planet" parent="." unique_id=887055167 instance=ExtResource("3_yocd6")]
+
+[node name="camera" type="Camera2D" parent="." unique_id=2102788260]
+ignore_rotation = false
+script = ExtResource("4_m7hom")
+
+[node name="UI" type="CanvasLayer" parent="camera" unique_id=633058905]
+script = ExtResource("1_es0ei")
+
+[node name="background" type="CanvasLayer" parent="camera/UI" unique_id=899770886]
+layer = -1
+
+[node name="background" type="Sprite2D" parent="camera/UI/background" unique_id=1790526168]
+texture_repeat = 2
+position = Vector2(1261.5, 625.00006)
+scale = Vector2(2523, 1250)
+texture = ExtResource("2_ybjwe")
+
+[node name="debug" type="Label" parent="camera/UI" unique_id=1011288734]
+offset_left = 7.0
+offset_top = 62.0
+offset_right = 328.0
+offset_bottom = 226.0
+theme_override_font_sizes/font_size = 30
+text = "[Debug parameters]"
+
+[node name="parameters" type="Label" parent="camera/UI" unique_id=1009883815]
+offset_left = 1287.0
+offset_right = 1608.0
+offset_bottom = 164.0
+theme_override_font_sizes/font_size = 30
+text = "[Planets_info]"
+
+[node name="exit" type="Button" parent="camera/UI" unique_id=156573388]
+offset_left = 14.0
+offset_top = 9.0
+offset_right = 170.0
+offset_bottom = 59.0
+theme_override_font_sizes/font_size = 30
+text = "< Exit  "
+
+[node name="mode" type="Button" parent="camera/UI" unique_id=1327343641]
+offset_left = 189.0
+offset_top = 9.0
+offset_right = 445.0
+offset_bottom = 59.0
+theme_override_font_sizes/font_size = 30
+toggle_mode = true
+text = "Redactor mode ●"
+
+[node name="0" type="Sprite2D" parent="." unique_id=720545534]
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("7_ybjwe")
+
+[node name="1" type="Sprite2D" parent="." unique_id=1595476385]
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("7_ybjwe")
+
+[node name="2" type="Sprite2D" parent="." unique_id=172453374]
+position = Vector2(5, 0)
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("8_ybjwe")
+
+[node name="3" type="Sprite2D" parent="." unique_id=768412467]
+position = Vector2(7, 1)
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("8_ybjwe")
+
+[node name="4" type="Sprite2D" parent="." unique_id=1217675719]
+position = Vector2(6, 1)
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("8_ybjwe")
+
+[node name="5" type="Sprite2D" parent="." unique_id=640059638]
+position = Vector2(5, 1)
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("8_ybjwe")
+
+[node name="6" type="Sprite2D" parent="." unique_id=1035394650]
+position = Vector2(6, 0)
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("8_ybjwe")
+
+[node name="7" type="Sprite2D" parent="." unique_id=195831460]
+position = Vector2(7, 0)
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("8_ybjwe")
+
+[node name="8" type="Sprite2D" parent="." unique_id=1973526310]
+position = Vector2(8, 0)
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("8_ybjwe")
+
+[node name="9" type="Sprite2D" parent="." unique_id=1575499812]
+position = Vector2(5.34, -1)
+scale = Vector2(0.020624997, 0.020624997)
+texture = ExtResource("8_ybjwe")
+
+[connection signal="timeout" from="timer" to="." method="update"]
+[connection signal="pressed" from="camera/UI/exit" to="camera/UI" method="_exit"]
